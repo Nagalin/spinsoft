@@ -1,0 +1,40 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Stations {
+  id               Int     @id @default(autoincrement())
+  station_code     Int
+  name             String
+  en_name          String
+  th_short         String
+  en_short         String
+  chname           String
+  controldivision  Int
+  exact_km         Int
+  exact_distance   Int
+  km               Int
+  class            Int
+  lat              Float
+  long             Float
+  active           Boolean
+  giveway          Boolean
+  dual_track       Boolean
+  comment          String
+}
+
+model ApiKey {
+  id String @id @default(uuid())
+  key String 
+}
